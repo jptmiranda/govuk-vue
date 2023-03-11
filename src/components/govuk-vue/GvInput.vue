@@ -54,7 +54,7 @@ const props = defineProps({
     type: String,
     default: ''
   },
-  //prefix props
+  //suffix props
   suffixText: String,
   suffixClasses: {
     type: String,
@@ -103,9 +103,10 @@ const computedWrapperElement = computed(() => {
 })
 
 const computedDescribedBy = computed(() => {
-  return `${props.describedBy ? props.describedBy : ''} ${hasHint.value ? hintId.value : ''} ${
-    hasErrorMessage.value ? errorMessageId.value : ''
-  }`
+  const value = `${props.describedBy ? props.describedBy : ''} ${
+    hasHint.value ? hintId.value : ''
+  } ${hasErrorMessage.value ? errorMessageId.value : ''}`.trim()
+  return value.length > 0 ? value : null
 })
 </script>
 
@@ -148,14 +149,15 @@ const computedDescribedBy = computed(() => {
       </div>
       <input
         :id="id"
+        :name="name"
         :class="`govuk-input ${classes}`"
-        :spellcheck="spellcheck === null ? null : spellcheck"
+        :spellcheck="spellcheck"
         :value="modelValue"
         :disabled="disabled"
         :aria-describedby="computedDescribedBy"
-        :autocomplete="autocomplete ? autocomplete : null"
-        :pattern="pattern ? pattern : null"
-        :inputmode="inputmode ? inputmode : null"
+        :autocomplete="autocomplete"
+        :pattern="pattern"
+        :inputmode="inputmode"
         @input="$emit('update:modelValue', $event.target.value)"
       />
       <div v-if="hasSuffix" :class="`govuk-input__suffix ${suffixClasses}`" aria-hidden="true">
