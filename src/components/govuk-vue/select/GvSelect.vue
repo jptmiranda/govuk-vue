@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import GvHint from '@/components/govuk-vue/GvHint.vue'
-import GvErrorMessage from '@/components/govuk-vue/GvErrorMessage.vue'
-import GvLabel from '@/components/govuk-vue/GvLabel.vue'
+import GvHint from '@/components/govuk-vue/hint/GvHint.vue'
+import GvErrorMessage from '@/components/govuk-vue/error-message/GvErrorMessage.vue'
+import GvLabel from '@/components/govuk-vue/label/GvLabel.vue'
 import hasSlot from '@/composables/useHasSlot'
 
 const props = defineProps({
